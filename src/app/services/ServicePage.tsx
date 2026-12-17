@@ -22,9 +22,11 @@ interface ServicePageProps {
   secondaryImages?: string[];
   children?: React.ReactNode;
   heroCredit?: string;
+  /** i18n key prefixes (addl.<service>.<n>) for the "Additional methods" block; text-only, no detail pages. */
+  additionalMethods?: string[];
 }
 
-export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children, heroCredit }: ServicePageProps) {
+export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children, heroCredit, additionalMethods }: ServicePageProps) {
   const { t, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const serviceSlug = (usePathname() || '').split('/').filter(Boolean)[1] || '';
@@ -154,6 +156,22 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
               );
             })}
           </div>}
+
+          {additionalMethods && additionalMethods.length > 0 && (
+            <div className="mt-20" data-additional-methods>
+              <h2 className="text-2xl md:text-3xl font-black" style={{ fontFamily: lang === 'ar' ? "'Noto Sans Arabic', sans-serif" : "'Space Grotesk', sans-serif" }}>
+                {t('addl.heading')}
+              </h2>
+              <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {additionalMethods.map((k) => (
+                  <article key={k} className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 hover:border-atlas-500/20 transition-colors">
+                    <h3 className="text-lg font-bold text-atlas-400" style={{ fontFamily: lang === 'ar' ? "'Noto Sans Arabic', sans-serif" : "'Space Grotesk', sans-serif" }}>{t(`${k}.name`)}</h3>
+                    <p className="mt-2 text-sm text-gray-400 leading-relaxed">{t(`${k}.desc`)}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
 
           {children}
         </div>
