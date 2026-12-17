@@ -66,8 +66,9 @@ const translations: Record<string, Record<Lang, string>> = {
 
   // Services
   'services.tag': { en: 'What We Do', ar: 'ماذا نقدم' },
-  'services.title1': { en: 'Our', ar: 'خدماتنا' },
-  'services.title2': { en: 'Services', ar: '' },
+  // AR: the whole heading is one word, so it sits in the highlighted part (title2), like EN "Services".
+  'services.title1': { en: 'Our', ar: '' },
+  'services.title2': { en: 'Services', ar: 'خدماتنا' },
   'services.subtitle': {
     en: 'Comprehensive earth exploration services covering every phase of investigation — from initial surveys to detailed environmental assessments.',
     ar: 'خدمات استكشاف أرضي شاملة تغطي كل مرحلة من مراحل التحقيق — من المسوحات الأولية إلى التقييمات البيئية التفصيلية.',
@@ -599,7 +600,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const t = (key: string): string => {
-    return translations[key]?.[lang] || key;
+    // An intentional empty string stays empty; only a missing key falls back to the key itself.
+    const v = translations[key]?.[lang];
+    return v === undefined ? key : v;
   };
 
   return (
