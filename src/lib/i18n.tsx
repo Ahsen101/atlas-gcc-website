@@ -53,8 +53,8 @@ const translations: Record<string, Record<Lang, string>> = {
   'about.title1': { en: 'Precision below.', ar: 'دقة في الأعماق.' },
   'about.title2': { en: 'Confidence above.', ar: 'ثقة في البناء.' },
   'about.p1': {
-    en: 'ATLAS Earth Exploration is a Geotechnical, Geophysical, Topography Surveying and Environmental Consultancy Company headquartered in Al Khobar, Kingdom of Saudi Arabia.',
-    ar: 'أطلس لاستكشاف الأرض هي شركة استشارات جيوتقنية وجيوفيزيائية ومسح طبوغرافي وبيئي يقع مقرها الرئيسي في الخبر، المملكة العربية السعودية.',
+    en: 'Atlas Global Experts Services is a Geotechnical, Geophysical, Topography Surveying and Environmental Consultancy Company headquartered in Al Khobar, Kingdom of Saudi Arabia.',
+    ar: 'شركة اتلاس جلوبال إكسبيرتس سيرفيسز متخصصة في الاستشارات الجيوتقنية والجيوفيزيائية والمسح الطبوغرافي والاستشارات البيئية، ويقع مقرها الرئيسي في الخبر، المملكة العربية السعودية.',
   },
   'about.p2': {
     en: 'We maintain a broad range of field instrumentation and equipment, with in-house computing facilities including advanced hardware and software for data processing, contouring, plotting and presentation.',
@@ -233,7 +233,7 @@ const translations: Record<string, Record<Lang, string>> = {
   'contact.sendInquiry': { en: 'Send Inquiry', ar: 'إرسال الاستفسار' },
 
   // Footer
-  'footer.copyright': { en: 'Atlas Earth Exploration. All rights reserved.', ar: 'أطلس لاستكشاف الأرض. جميع الحقوق محفوظة.' },
+  'footer.copyright': { en: 'ATLAS GLOBAL EXPERTS SERVICES Company. All rights reserved.', ar: 'شركة اتلاس جلوبال إكسبيرتس سيرفيسز. جميع الحقوق محفوظة.' },
 
   // Shared (ServicePage / ProjectPage)
   'shared.backToServices': { en: 'Back to Services', ar: 'العودة للخدمات' },
