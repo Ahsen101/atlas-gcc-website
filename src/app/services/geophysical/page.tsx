@@ -11,7 +11,7 @@ export default function GeophysicalPage() {
       titleAr="الخدمات الجيوفيزيائية"
       subtitle="Advanced non-invasive subsurface imaging for onshore and offshore engineering applications"
       subtitleAr="تصوير متقدم وغير تدخلي لما تحت السطح للتطبيقات الهندسية البرية والبحرية"
-      additionalMethods={["addl.geophysical.1", "addl.geophysical.2", "addl.geophysical.3", "addl.geophysical.4", "addl.geophysical.5", "addl.geophysical.6", "addl.geophysical.7", "addl.geophysical.8"]}
+      additionalMethods={["addl.geophysical.1", "addl.geophysical.2", "addl.geophysical.3", "addl.geophysical.4", "addl.geophysical.5", "addl.geophysical.6", "addl.geophysical.7", "addl.geophysical.8", "addl.geophysical.9"]}
       heroImage="/images/service-seismic-field.jpeg"
       secondaryImages={["/images/service-geophysical.jpeg", "/images/service-gpr.jpeg"]}
       description={[

@@ -529,23 +529,28 @@ const translations: Record<string, Record<Lang, string>> = {
     en: 'Records the natural gamma radiation of the formations along the borehole wall, which helps distinguish clay-rich layers from clean layers and correlate strata between boreholes.',
     ar: 'يسجّل إشعاع غاما الطبيعي للتكوينات على امتداد جدار البئر، مما يساعد على التمييز بين الطبقات الغنية بالطين والطبقات النظيفة، والربط بين طبقات الآبار المختلفة.',
   },
-  'addl.geophysical.5.name': { en: 'Self-Potential (SP) and Resistivity Logging', ar: 'تسجيل الجهد الذاتي (SP) والمقاومية' },
+  'addl.geophysical.5.name': { en: 'Formation Density Logging', ar: 'تسجيل كثافة التكوينات' },
   'addl.geophysical.5.desc': {
+    en: 'A probe with a gamma source and two high-sensitivity scintillation detectors measures bulk density (g/cc) and borehole diameter in open, water- or air-filled holes. Bulk density is combined with P- and S-wave velocities to calculate dynamic elastic moduli.',
+    ar: 'يقيس مسبار مزوّد بمصدر لأشعة غاما وكاشفَين وميضيين عاليي الحساسية الكثافةَ الكلية (غ/سم³) وقطرَ البئر في الآبار غير المبطّنة المملوءة بالماء أو الهواء. وتُدمج الكثافة الكلية مع سرعات موجات P وS لحساب المعاملات المرنة الديناميكية.',
+  },
+  'addl.geophysical.6.name': { en: 'Self-Potential (SP) and Resistivity Logging', ar: 'تسجيل الجهد الذاتي (SP) والمقاومية' },
+  'addl.geophysical.6.desc': {
     en: 'Records natural electrical potentials and the electrical resistivity of the formations along the borehole, used to identify lithology and bed boundaries and to correlate layers between boreholes.',
     ar: 'يسجّل الجهود الكهربائية الطبيعية والمقاومية الكهربائية للتكوينات على امتداد البئر، ويُستخدم لتحديد نوع الصخر وحدود الطبقات والربط بين طبقات الآبار.',
   },
-  'addl.geophysical.6.name': { en: 'Temperature/Conductivity and Impeller Flowmeter Logging', ar: 'تسجيل درجة الحرارة والموصلية ومقياس التدفق المروحي' },
-  'addl.geophysical.6.desc': {
+  'addl.geophysical.7.name': { en: 'Temperature/Conductivity and Impeller Flowmeter Logging', ar: 'تسجيل درجة الحرارة والموصلية ومقياس التدفق المروحي' },
+  'addl.geophysical.7.desc': {
     en: 'Records the temperature and electrical conductivity of the borehole fluid, and the vertical flow measured by an impeller flowmeter, to identify water-bearing zones and where water enters or leaves the borehole.',
     ar: 'يسجّل درجة حرارة سائل البئر وموصليته الكهربائية، والتدفق الرأسي الذي يقيسه مقياس تدفق مروحي، لتحديد النطاقات الحاملة للمياه ومواضع دخول المياه إلى البئر أو خروجها منه.',
   },
-  'addl.geophysical.7.name': { en: 'Acoustic Televiewer Logging', ar: 'التسجيل بالتلفاز الصوتي للآبار (Acoustic Televiewer)' },
-  'addl.geophysical.7.desc': {
+  'addl.geophysical.8.name': { en: 'Acoustic Televiewer Logging', ar: 'التسجيل بالتلفاز الصوتي للآبار (Acoustic Televiewer)' },
+  'addl.geophysical.8.desc': {
     en: 'Produces an oriented acoustic image of the borehole wall. Applications include fracture identification and orientation for rock mass parameters, and stratigraphic studies.',
     ar: 'ينتج صورة صوتية موجَّهة لجدار البئر (Acoustic Televiewer). وتشمل تطبيقاته تحديد الشقوق واتجاهاتها لاستخلاص معاملات الكتلة الصخرية، والدراسات الطبقية.',
   },
-  'addl.geophysical.8.name': { en: 'Extended GPR Applications', ar: 'تطبيقات إضافية لرادار اختراق الأرض (GPR)' },
-  'addl.geophysical.8.desc': {
+  'addl.geophysical.9.name': { en: 'Extended GPR Applications', ar: 'تطبيقات إضافية لرادار اختراق الأرض (GPR)' },
+  'addl.geophysical.9.desc': {
     en: 'Beyond utility and void detection, GPR is used for concrete and structural inspection, archaeology and forensic investigations.',
     ar: 'إلى جانب تحديد المرافق والفراغات، يُستخدم رادار اختراق الأرض (GPR) في فحص الخرسانة والمنشآت، والتحريات الأثرية، والتحقيقات الجنائية.',
   },
