@@ -10,6 +10,15 @@ import { detailHref } from '@/content/card-links';
 import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
 import { creditFor } from '@/content/photo-credits';
 
+// AR: isolate Latin runs (e.g. "Parallel Seismic", "GPR", "Vp/Vs") so brackets around them
+// keep RTL mirroring and do not flip at a line wrap. The run ends on a letter/digit, so
+// sentence punctuation stays outside the isolate.
+const LATIN_RUN = /([A-Za-z][A-Za-z0-9 /.\-]*[A-Za-z0-9]|[A-Za-z])/g;
+function isolateLatin(text: string, on: boolean) {
+  if (!on) return text;
+  return text.split(LATIN_RUN).map((part, i) => (i % 2 === 1 ? <bdi key={i} dir="ltr">{part}</bdi> : part));
+}
+
 interface ServicePageProps {
   title: string;
   titleAr?: string;
@@ -165,8 +174,8 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
               <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {additionalMethods.map((k) => (
                   <article key={k} className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 hover:border-atlas-500/20 transition-colors">
-                    <h3 className="text-lg font-bold text-atlas-400" style={{ fontFamily: lang === 'ar' ? "'Noto Sans Arabic', sans-serif" : "'Space Grotesk', sans-serif" }}>{t(`${k}.name`)}</h3>
-                    <p className="mt-2 text-sm text-gray-400 leading-relaxed">{t(`${k}.desc`)}</p>
+                    <h3 className="text-lg font-bold text-atlas-400" style={{ fontFamily: lang === 'ar' ? "'Noto Sans Arabic', sans-serif" : "'Space Grotesk', sans-serif" }}>{isolateLatin(t(`${k}.name`), lang === 'ar')}</h3>
+                    <p className="mt-2 text-sm text-gray-400 leading-relaxed">{isolateLatin(t(`${k}.desc`), lang === 'ar')}</p>
                   </article>
                 ))}
               </div>
