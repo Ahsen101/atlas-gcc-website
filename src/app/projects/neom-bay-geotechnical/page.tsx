@@ -11,14 +11,14 @@ export default function NeomBayGeotechnicalPage() {
       titleAr="مطار خليج نيوم — التحقيق الجيوتقني والجيوفيزيائي"
       subtitle="Integrated geotechnical and geophysical investigation for the NEOM Bay Airport megaproject"
       subtitleAr="تحقيق جيوتقني وجيوفيزيائي متكامل لمشروع مطار خليج نيوم العملاق"
-      heroImage="/images/service-bathymetric.jpeg"
+      heroImage="/images/contour-panel.svg"
       status="Approved"
       statusAr="معتمد"
       client="NEOM Company"
       clientAr="شركة نيوم"
       location="NEOM Bay, Saudi Arabia"
       locationAr="خليج نيوم، المملكة العربية السعودية"
-      secondaryImages={["/images/service-geological-terrain.jpeg"]}
+      secondaryImages={["/images/service-geophysical.jpeg"]}
       description={[
         "ATLAS GES was engaged to perform an integrated geotechnical and geophysical investigation campaign for the NEOM Bay Airport, one of the Kingdom's most ambitious aviation infrastructure developments.",
         "The investigation covered the full extent of the airport development footprint, combining advanced borehole drilling, in-situ testing, and state-of-the-art geophysical surveys to produce a comprehensive ground model of the site.",

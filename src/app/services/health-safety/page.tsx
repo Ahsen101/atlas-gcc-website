@@ -12,7 +12,7 @@ export default function HealthSafetyPage() {
       subtitle="Comprehensive safety management ensuring zero-harm across all field operations"
       subtitleAr="إدارة شاملة للسلامة تضمن انعدام الأضرار في جميع العمليات الحقلية"
       heroImage="/images/about-cpt-rig.jpeg"
-      secondaryImages={["/images/about-surveyor.jpeg"]}
+      secondaryImages={["/images/details/health-safety/field-supervision-programs.jpg"]}
       description={[
         "We provide adequate control of the health and safety risks arising from our activities. We consult with our employees on matters affecting their health and safety, and provide and maintain safe plant and equipment at all times.",
         "We ensure safe handling and use of substances, provide information, instruction, and supervision for all employees. We ensure all employees are competent to do their tasks and receive adequate training for every project environment.",

@@ -10,11 +10,11 @@ export interface ServiceMeta {
 
 // Mirrors the title/hero props passed by src/app/services/<slug>/page.tsx.
 export const SERVICES: ServiceMeta[] = [
-  { slug: 'surveys', title: 'Survey Services', titleAr: 'خدمات المساحة', heroImage: '/images/service-bathymetric.jpeg' },
+  { slug: 'surveys', title: 'Survey Services', titleAr: 'خدمات المساحة', heroImage: '/images/details/surveys/single-beam-echo-sounding.jpg' },
   { slug: 'geotechnical', title: 'Geotechnical Services', titleAr: 'الخدمات الجيوتقنية', heroImage: '/images/service-geotechnical.jpeg' },
   { slug: 'geophysical', title: 'Geophysical Services', titleAr: 'الخدمات الجيوفيزيائية', heroImage: '/images/service-seismic-field.jpeg' },
-  { slug: 'geological-mapping', title: 'Geological Mapping Services', titleAr: 'خدمات الخرائط الجيولوجية', heroImage: '/images/service-geological-terrain.jpeg' },
-  { slug: 'environmental', title: 'Environmental Consultancy', titleAr: 'الاستشارات البيئية', heroImage: '/images/service-marine-mapping.jpeg' },
+  { slug: 'geological-mapping', title: 'Geological Mapping Services', titleAr: 'خدمات الخرائط الجيولوجية', heroImage: '/images/details/geological-mapping/geomorphological-surveys.jpg' },
+  { slug: 'environmental', title: 'Environmental Consultancy', titleAr: 'الاستشارات البيئية', heroImage: '/images/details/environmental/environmental-baseline-studies-ebs.jpg' },
   { slug: 'health-safety', title: 'Health & Safety', titleAr: 'الصحة والسلامة', heroImage: '/images/about-cpt-rig.jpeg' },
   { slug: 'topographic-survey', title: 'Topographic Survey', titleAr: 'المسح الطبوغرافي', heroImage: '/images/details/surveys/aerial-topographic-surveys.jpg' },
 ];

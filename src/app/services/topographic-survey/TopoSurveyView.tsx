@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useLanguage } from '@/lib/i18n';
 import ServicePage from '../ServicePage';
+import { creditFor } from '@/content/photo-credits';
 import { TOPO_SCOPE_STORAGE_KEY } from '@/lib/topo-scope';
 
 // All visible copy lives in src/lib/i18n.tsx (topo.*). Source: Topographic-Survey-Content.docx (2026-12-17).
@@ -10,8 +11,8 @@ import { TOPO_SCOPE_STORAGE_KEY } from '@/lib/topo-scope';
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
 const TYPE_PHOTOS: Record<number, { src: string; credit: string }> = {
-  2: { src: '/images/details/surveys/gps-gis-mapping.jpg', credit: 'Photo: SweetCanadianMullet, CC BY 4.0, via Wikimedia Commons' },
-  5: { src: '/images/details/surveys/as-built-verification.jpg', credit: 'Photo: Dr. Schorsch, CC BY-SA 3.0, via Wikimedia Commons' },
+  2: { src: '/images/details/surveys/gps-gis-mapping.jpg', credit: creditFor('/images/details/surveys/gps-gis-mapping.jpg') || '' },
+  5: { src: '/images/details/surveys/as-built-verification.jpg', credit: creditFor('/images/details/surveys/as-built-verification.jpg') || '' },
 };
 
 const SOFTWARE = ['AutoCAD Civil 3D', 'Leica Infinity', 'Trimble Business Center', 'Autodesk AutoCAD', 'ArcGIS', 'QGIS', 'Pix4D', 'Agisoft Metashape', 'Global Mapper'];
@@ -269,7 +270,6 @@ export default function TopoSurveyView() {
       title={t('topo.title')}
       subtitle={t('topo.subtitle')}
       heroImage="/images/details/surveys/aerial-topographic-surveys.jpg"
-      heroCredit="Photo: U.S. Air Force photo by Tech. Sgt. Nicolas Erwin, Public domain, via Wikimedia Commons"
       description={[]}
       capabilities={[]}
     >

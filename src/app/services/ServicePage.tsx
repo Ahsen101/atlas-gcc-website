@@ -8,6 +8,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import { detailHref } from '@/content/card-links';
 import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
+import { creditFor } from '@/content/photo-credits';
 
 interface ServicePageProps {
   title: string;
@@ -82,7 +83,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
             {displayTitle}
           </h1>
           <p className="mt-3 text-lg text-gray-300 max-w-2xl">{displaySubtitle}</p>
-          {heroCredit && <p className="mt-4 text-[10px] text-gray-400" dir="ltr">{heroCredit}</p>}
+          {(heroCredit || creditFor(heroImage)) && <p className="mt-4 text-[10px] text-gray-400" dir="ltr">{heroCredit || creditFor(heroImage)}</p>}
         </div>
       </section>
 
@@ -101,6 +102,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
                 {secondaryImages.map((img, i) => (
                   <div key={i} className="rounded-2xl overflow-hidden border border-white/5">
                     <img src={img} alt={`${displayTitle} work`} className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                    {creditFor(img) && <p className="px-3 py-1.5 text-[10px] text-gray-500" dir="ltr">{creditFor(img)}</p>}
                   </div>
                 ))}
               </div>

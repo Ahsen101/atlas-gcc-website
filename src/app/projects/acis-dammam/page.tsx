@@ -11,7 +11,7 @@ export default function AcisDammamPage() {
       titleAr="الفحص المتكامل للشحنات الآلي (ACIS)"
       subtitle="Comprehensive geotechnical and geophysical investigation for the ACIS facility at King Fahad International Airport"
       subtitleAr="تحقيق جيوتقني وجيوفيزيائي شامل لمنشأة ACIS في مطار الملك فهد الدولي"
-      heroImage="/images/project-1.jpeg"
+      heroImage="/images/contour-panel.svg"
       status="Approved"
       statusAr="معتمد"
       client="King Fahad International Airport Authority"

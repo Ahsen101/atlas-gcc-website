@@ -7,6 +7,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import { CompanyRegistrationFooter, CompanyRegistrationCard } from '@/components/CompanyRegistration';
 import { TOPO_SCOPE_STORAGE_KEY } from '@/lib/topo-scope';
+import { creditFor } from '@/content/photo-credits';
 
 // ============================================================
 // Scroll-reveal hook
@@ -166,6 +167,7 @@ function ServiceCard({ image, titleKey, itemKeys, delay, slug }: { image: string
         <img src={image} alt={t(titleKey)} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-atlas-950 via-atlas-950/40 to-transparent" />
         <h3 className="absolute bottom-4 left-6 right-6 text-xl font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t(titleKey)}</h3>
+        {creditFor(image) && <span className="absolute top-2 left-3 right-3 text-[9px] leading-tight text-white/80 drop-shadow" dir="ltr">{creditFor(image)}</span>}
       </div>
       <div className="p-6">
         <ul className="space-y-2">
@@ -483,10 +485,12 @@ export default function Home() {
                 </div>
                 <div className="space-y-3 pt-6">
                   <div className="rounded-2xl overflow-hidden border border-white/5">
-                    <img src="/images/about-surveyor.jpeg" alt="Atlas surveyor at work" className="w-full h-32 object-cover hover:scale-105 transition-transform duration-700" />
+                    <img src="/images/details/geological-mapping/core-logging-classification.jpg" alt="Core logging in the field" className="w-full h-32 object-cover hover:scale-105 transition-transform duration-700" />
+                    <p className="px-3 py-1 text-[9px] leading-tight text-gray-500" dir="ltr">{creditFor('/images/details/geological-mapping/core-logging-classification.jpg')}</p>
                   </div>
                   <div className="rounded-2xl overflow-hidden border border-white/5">
-                    <img src="/images/service-geological-map.jpeg" alt="Geological mapping" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                    <img src="/images/details/geological-mapping/dam-site-geology.jpg" alt="Geologists inspecting a rock outcrop" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                    <p className="px-3 py-1 text-[9px] leading-tight text-gray-500" dir="ltr">{creditFor('/images/details/geological-mapping/dam-site-geology.jpg')}</p>
                   </div>
                 </div>
               </div>
@@ -531,21 +535,21 @@ export default function Home() {
             <ServiceCard
               delay={200}
               slug="surveys"
-              image="/images/service-bathymetric.jpeg"
+              image="/images/details/surveys/single-beam-echo-sounding.jpg"
               titleKey="service.surveys"
               itemKeys={['service.srv.1', 'service.srv.2', 'service.srv.3', 'service.srv.4', 'service.srv.5', 'service.srv.6']}
             />
             <ServiceCard
               delay={300}
               slug="environmental"
-              image="/images/service-marine-mapping.jpeg"
+              image="/images/details/environmental/environmental-baseline-studies-ebs.jpg"
               titleKey="service.environmental"
               itemKeys={['service.env.1', 'service.env.2', 'service.env.3', 'service.env.4', 'service.env.5', 'service.env.6']}
             />
             <ServiceCard
               delay={400}
               slug="geological-mapping"
-              image="/images/service-geological-terrain.jpeg"
+              image="/images/details/geological-mapping/geomorphological-surveys.jpg"
               titleKey="service.geologicalMapping"
               itemKeys={['service.gmap.1', 'service.gmap.2', 'service.gmap.3', 'service.gmap.4', 'service.gmap.5', 'service.gmap.6']}
             />
@@ -559,7 +563,7 @@ export default function Home() {
             <WideServiceCard
               slug="topographic-survey"
               image="/images/details/surveys/aerial-topographic-surveys.jpg"
-              credit="Photo: U.S. Air Force photo by Tech. Sgt. Nicolas Erwin, Public domain, via Wikimedia Commons"
+              credit={creditFor('/images/details/surveys/aerial-topographic-surveys.jpg')}
               titleKey="service.topo"
               itemKeys={['service.topo.1', 'service.topo.2', 'service.topo.3', 'service.topo.4', 'service.topo.5', 'service.topo.6']}
             />
@@ -582,10 +586,10 @@ export default function Home() {
 
           <div className="mt-16 grid gap-4 md:grid-cols-2">
             {[
-              { nameKey: 'project.acis-dammam', image: '/images/project-1.jpeg', slug: 'acis-dammam' },
-              { nameKey: 'project.neom-bay-security', image: '/images/project-2.jpeg', slug: 'neom-bay-security' },
+              { nameKey: 'project.acis-dammam', slug: 'acis-dammam' },
+              { nameKey: 'project.neom-bay-security', slug: 'neom-bay-security' },
               { nameKey: 'project.acis-riyadh', image: '/images/project-3.jpeg', slug: 'acis-riyadh' },
-              { nameKey: 'project.new-airport-al-jouf', image: '/images/project-4.jpeg', slug: 'new-airport-al-jouf' },
+              { nameKey: 'project.new-airport-al-jouf', slug: 'new-airport-al-jouf' },
               { nameKey: 'project.naqel-facility-dammam', slug: 'naqel-facility-dammam' },
               { nameKey: 'project.neom-bay-geotechnical', slug: 'neom-bay-geotechnical' },
             ].map((p, i) => (

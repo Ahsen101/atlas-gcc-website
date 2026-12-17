@@ -11,14 +11,14 @@ export default function NewAirportAlJoufPage() {
       titleAr="مطار الجوف الجديد"
       subtitle="Full-scope geotechnical and geophysical investigation for the new Al Jouf regional airport development"
       subtitleAr="تحقيق جيوتقني وجيوفيزيائي كامل النطاق لتطوير مطار الجوف الإقليمي الجديد"
-      heroImage="/images/project-4.jpeg"
+      heroImage="/images/contour-panel.svg"
       status="Approved"
       statusAr="معتمد"
       client="General Authority of Civil Aviation (GACA)"
       clientAr="الهيئة العامة للطيران المدني (GACA)"
       location="Al Jouf Region, Saudi Arabia"
       locationAr="منطقة الجوف، المملكة العربية السعودية"
-      secondaryImages={["/images/service-marine-mapping.jpeg"]}
+      secondaryImages={["/images/service-geotechnical.jpeg"]}
       description={[
         "ATLAS GES was appointed to carry out comprehensive geotechnical and geophysical investigations for the new Al Jouf Airport, a greenfield airport development in the northern region of Saudi Arabia.",
         "The project encompassed extensive site characterization across the entire airport footprint, including runway alignments, terminal building areas, aprons, taxiways, and supporting infrastructure zones.",
