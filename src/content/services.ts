@@ -16,7 +16,7 @@ export const SERVICES: ServiceMeta[] = [
   { slug: 'geological-mapping', title: 'Geological Mapping Services', titleAr: 'خدمات الخرائط الجيولوجية', heroImage: '/images/service-geological-terrain.jpeg' },
   { slug: 'environmental', title: 'Environmental Consultancy', titleAr: 'الاستشارات البيئية', heroImage: '/images/service-marine-mapping.jpeg' },
   { slug: 'health-safety', title: 'Health & Safety', titleAr: 'الصحة والسلامة', heroImage: '/images/about-cpt-rig.jpeg' },
-  { slug: 'topographic-survey', title: 'Topographic Survey', titleAr: 'المسح الطبوغرافي', heroImage: '/images/about-surveyor.jpeg' },
+  { slug: 'topographic-survey', title: 'Topographic Survey', titleAr: 'المسح الطبوغرافي', heroImage: '/images/details/surveys/aerial-topographic-surveys.jpg' },
 ];
 
 export function getService(slug: string): ServiceMeta | undefined {

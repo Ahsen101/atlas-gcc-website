@@ -11,7 +11,6 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
 const TYPE_PHOTOS: Record<number, { src: string; credit: string }> = {
   2: { src: '/images/details/surveys/gps-gis-mapping.jpg', credit: 'Photo: SweetCanadianMullet, CC BY 4.0, via Wikimedia Commons' },
-  3: { src: '/images/details/surveys/aerial-topographic-surveys.jpg', credit: 'Photo: U.S. Air Force photo by Tech. Sgt. Nicolas Erwin, Public domain, via Wikimedia Commons' },
   5: { src: '/images/details/surveys/as-built-verification.jpg', credit: 'Photo: Dr. Schorsch, CC BY-SA 3.0, via Wikimedia Commons' },
 };
 
@@ -269,7 +268,8 @@ export default function TopoSurveyView() {
     <ServicePage
       title={t('topo.title')}
       subtitle={t('topo.subtitle')}
-      heroImage="/images/about-surveyor.jpeg"
+      heroImage="/images/details/surveys/aerial-topographic-surveys.jpg"
+      heroCredit="Photo: U.S. Air Force photo by Tech. Sgt. Nicolas Erwin, Public domain, via Wikimedia Commons"
       description={[]}
       capabilities={[]}
     >

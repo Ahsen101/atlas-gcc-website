@@ -20,9 +20,10 @@ interface ServicePageProps {
   capabilities: { heading: string; headingAr?: string; items: string[]; itemsAr?: string[] }[];
   secondaryImages?: string[];
   children?: React.ReactNode;
+  heroCredit?: string;
 }
 
-export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children }: ServicePageProps) {
+export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children, heroCredit }: ServicePageProps) {
   const { t, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const serviceSlug = (usePathname() || '').split('/').filter(Boolean)[1] || '';
@@ -79,6 +80,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
             {displayTitle}
           </h1>
           <p className="mt-3 text-lg text-gray-300 max-w-2xl">{displaySubtitle}</p>
+          {heroCredit && <p className="mt-4 text-[10px] text-gray-400" dir="ltr">{heroCredit}</p>}
         </div>
       </section>
 

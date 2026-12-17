@@ -188,7 +188,7 @@ function ServiceCard({ image, titleKey, itemKeys, delay, slug }: { image: string
 }
 
 // Wide card (full row) for the Topographic Survey service, so the 7th card does not sit alone in a 3-column grid.
-function WideServiceCard({ image, titleKey, itemKeys, slug }: { image: string; titleKey: string; itemKeys: string[]; slug: string }) {
+function WideServiceCard({ image, credit, titleKey, itemKeys, slug }: { image: string; credit?: string; titleKey: string; itemKeys: string[]; slug: string }) {
   const { t } = useLanguage();
   return (
     <a href={`/services/${slug}/`} data-service-card={slug} className="reveal group relative md:col-span-2 lg:col-span-3 grid md:grid-cols-5 rounded-2xl border border-white/5 bg-white/[0.02] overflow-hidden hover:bg-white/[0.05] hover:border-atlas-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-atlas-500/5 cursor-pointer">
@@ -196,6 +196,7 @@ function WideServiceCard({ image, titleKey, itemKeys, slug }: { image: string; t
         <img src={image} alt={t(titleKey)} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-atlas-950 via-atlas-950/40 to-transparent" />
         <h3 className="absolute bottom-4 left-6 right-6 text-xl font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t(titleKey)}</h3>
+        {credit && <span className="absolute top-2 left-3 right-3 text-[9px] leading-tight text-white/80 drop-shadow" dir="ltr">{credit}</span>}
       </div>
       <div className="p-6 md:col-span-3 flex flex-col justify-center">
         <ul className="grid gap-2 sm:grid-cols-2">
@@ -557,7 +558,8 @@ export default function Home() {
             />
             <WideServiceCard
               slug="topographic-survey"
-              image="/images/about-surveyor.jpeg"
+              image="/images/details/surveys/aerial-topographic-surveys.jpg"
+              credit="Photo: U.S. Air Force photo by Tech. Sgt. Nicolas Erwin, Public domain, via Wikimedia Commons"
               titleKey="service.topo"
               itemKeys={['service.topo.1', 'service.topo.2', 'service.topo.3', 'service.topo.4', 'service.topo.5', 'service.topo.6']}
             />
