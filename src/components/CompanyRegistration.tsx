@@ -26,14 +26,13 @@ export function CompanyRegistrationFooter() {
   );
 }
 
-/** Full block for the contact section. */
+/** Full block for the contact section (the national address itself is the contact block's Address row just above). */
 export function CompanyRegistrationCard() {
   const { t } = useLanguage();
   const rows: [string, React.ReactNode][] = [
     [t('company.legalNameLabel'), t('company.legalName')],
     [t('company.cr'), <bdi key="cr" dir="ltr">{COMPANY.cr}</bdi>],
     [t('company.vat'), <bdi key="vat" dir="ltr">{COMPANY.vat}</bdi>],
-    [t('company.nationalAddress'), t('company.nationalAddressValue')],
     [t('company.shortAddress'), <bdi key="sa" dir="ltr">{COMPANY.shortAddress}</bdi>],
   ];
   return (
