@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import { detailHref } from '@/content/card-links';
+import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
 
 interface ServicePageProps {
   title: string;
@@ -18,9 +19,10 @@ interface ServicePageProps {
   descriptionAr?: string[];
   capabilities: { heading: string; headingAr?: string; items: string[]; itemsAr?: string[] }[];
   secondaryImages?: string[];
+  children?: React.ReactNode;
 }
 
-export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages }: ServicePageProps) {
+export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children }: ServicePageProps) {
   const { t, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const serviceSlug = (usePathname() || '').split('/').filter(Boolean)[1] || '';
@@ -102,7 +104,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
           </div>
 
           {/* Capabilities */}
-          <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.length > 0 && <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {capabilities.map((cap, ci) => {
               const heading = lang === 'ar' && cap.headingAr ? cap.headingAr : cap.heading;
               const href = detailHref(serviceSlug, cap.heading);
@@ -147,7 +149,9 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
                 </a>
               );
             })}
-          </div>
+          </div>}
+
+          {children}
         </div>
       </section>
 
@@ -178,6 +182,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
               <a href="https://www.atlasges.com" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-atlas-400 transition-colors">www.atlasges.com</a>
             </div>
           </div>
+          <CompanyRegistrationFooter />
         </div>
       </footer>
     </>

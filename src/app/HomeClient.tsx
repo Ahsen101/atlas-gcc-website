@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
+import { CompanyRegistrationFooter, CompanyRegistrationCard } from '@/components/CompanyRegistration';
+import { TOPO_SCOPE_STORAGE_KEY } from '@/lib/topo-scope';
 
 // ============================================================
 // Scroll-reveal hook
@@ -185,6 +187,36 @@ function ServiceCard({ image, titleKey, itemKeys, delay, slug }: { image: string
   );
 }
 
+// Wide card (full row) for the Topographic Survey service, so the 7th card does not sit alone in a 3-column grid.
+function WideServiceCard({ image, titleKey, itemKeys, slug }: { image: string; titleKey: string; itemKeys: string[]; slug: string }) {
+  const { t } = useLanguage();
+  return (
+    <a href={`/services/${slug}/`} data-service-card={slug} className="reveal group relative md:col-span-2 lg:col-span-3 grid md:grid-cols-5 rounded-2xl border border-white/5 bg-white/[0.02] overflow-hidden hover:bg-white/[0.05] hover:border-atlas-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-atlas-500/5 cursor-pointer">
+      <div className="relative h-48 md:h-full md:min-h-[14rem] md:col-span-2 overflow-hidden">
+        <img src={image} alt={t(titleKey)} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        <div className="absolute inset-0 bg-gradient-to-t from-atlas-950 via-atlas-950/40 to-transparent" />
+        <h3 className="absolute bottom-4 left-6 right-6 text-xl font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t(titleKey)}</h3>
+      </div>
+      <div className="p-6 md:col-span-3 flex flex-col justify-center">
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {itemKeys.map((key) => (
+            <li key={key} className="flex items-start gap-2 text-sm text-gray-400">
+              <svg className="h-4 w-4 mt-0.5 shrink-0 text-atlas-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+              {t(key)}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-atlas-400 group-hover:gap-2 transition-all">
+          {t('services.learnMore')}
+          <svg className="h-4 w-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </div>
+      </div>
+    </a>
+  );
+}
+
 // ============================================================
 // Project Card with Image
 // ============================================================
@@ -227,6 +259,19 @@ function ContactForm() {
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<FormStatus>('idle');
+
+  // Prefill from the Topographic Survey "Which scope do you need" picker (sessionStorage, read once).
+  useEffect(() => {
+    try {
+      const scope = sessionStorage.getItem(TOPO_SCOPE_STORAGE_KEY);
+      if (scope) {
+        sessionStorage.removeItem(TOPO_SCOPE_STORAGE_KEY);
+        setMessage((m) => (m ? m : `${scope}\n\n`));
+      }
+    } catch {
+      /* storage blocked */
+    }
+  }, []);
 
   const inputClass = 'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-atlas-500 focus:outline-none focus:ring-1 focus:ring-atlas-500 transition-colors';
 
@@ -510,6 +555,12 @@ export default function Home() {
               titleKey="service.healthSafety"
               itemKeys={['service.hs.1', 'service.hs.2', 'service.hs.3', 'service.hs.4', 'service.hs.5', 'service.hs.6']}
             />
+            <WideServiceCard
+              slug="topographic-survey"
+              image="/images/about-surveyor.jpeg"
+              titleKey="service.topo"
+              itemKeys={['service.topo.1', 'service.topo.2', 'service.topo.3', 'service.topo.4', 'service.topo.5', 'service.topo.6']}
+            />
           </div>
         </div>
       </section>
@@ -690,6 +741,9 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+                <div className="mt-8">
+                  <CompanyRegistrationCard />
+                </div>
               </div>
 
               {/* Contact form */}
@@ -718,6 +772,7 @@ export default function Home() {
               www.atlasges.com
             </a>
           </div>
+          <CompanyRegistrationFooter />
         </div>
       </footer>
     </>
