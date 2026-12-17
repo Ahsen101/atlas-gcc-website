@@ -710,7 +710,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="font-semibold text-sm">{t('contact.address')}</p>
-                      <p className="text-sm text-gray-400 mt-1 whitespace-pre-line">{t('contact.addressValue')}</p>
+                      <p className="text-sm text-gray-400 mt-1" data-contact-address>{t('company.nationalAddressValue')}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">

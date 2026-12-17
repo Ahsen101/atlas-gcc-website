@@ -218,10 +218,6 @@ const translations: Record<string, Record<Lang, string>> = {
     ar: 'نرحب بفرصة المشاركة في مشاريع التحقيق والمسح الخاصة بكم. تواصلوا معنا لمناقشة التطبيقات والحلول الهندسية.',
   },
   'contact.address': { en: 'Address', ar: 'العنوان' },
-  'contact.addressValue': {
-    en: 'P.O. Box 6860, Alkhobar Road, Southern Khobar 5311\nKingdom of Saudi Arabia',
-    ar: 'ص.ب. 6860، طريق الخبر، الخبر الجنوبية 5311\nالمملكة العربية السعودية',
-  },
   'contact.phone': { en: 'Phone', ar: 'الهاتف' },
   'contact.email': { en: 'Email', ar: 'البريد الإلكتروني' },
   'contact.hours': { en: 'Business Hours', ar: 'ساعات العمل' },
