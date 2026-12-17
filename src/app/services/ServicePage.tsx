@@ -10,13 +10,18 @@ import { detailHref } from '@/content/card-links';
 import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
 import { creditFor } from '@/content/photo-credits';
 
-// AR: isolate Latin runs (e.g. "Parallel Seismic", "GPR", "Vp/Vs") so brackets around them
-// keep RTL mirroring and do not flip at a line wrap. The run ends on a letter/digit, so
-// sentence punctuation stays outside the isolate.
-const LATIN_RUN = /([A-Za-z][A-Za-z0-9 /.\-]*[A-Za-z0-9]|[A-Za-z])/g;
+// AR: isolate Latin runs (e.g. "Parallel Seismic", "GPR", "Vp/Vs") in <bdi dir="ltr"> so they keep
+// their order, and keep a bracketed Latin term "(...)" on one line so the brackets never split or
+// flip at a wrap. Runs end on a letter/digit, so sentence punctuation stays outside the isolate.
+const LATIN = '[A-Za-z](?:[A-Za-z0-9 /.\\-]*[A-Za-z0-9])?';
+const TOKEN = new RegExp(`(\\(${LATIN}\\)|${LATIN})`, 'g');
 function isolateLatin(text: string, on: boolean) {
   if (!on) return text;
-  return text.split(LATIN_RUN).map((part, i) => (i % 2 === 1 ? <bdi key={i} dir="ltr">{part}</bdi> : part));
+  return text.split(TOKEN).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part.startsWith('(')) return <span key={i} className="whitespace-nowrap">(<bdi dir="ltr">{part.slice(1, -1)}</bdi>)</span>;
+    return <bdi key={i} dir="ltr">{part}</bdi>;
+  });
 }
 
 interface ServicePageProps {
