@@ -380,7 +380,7 @@ const translations: Record<string, Record<Lang, string>> = {
   'topo.scope.12.d': { en: 'Measure elevations along a road or pipeline alignment', ar: 'قياس المناسيب على امتداد مسار طريق أو خط أنابيب' },
   'topo.scope.13.a': { en: 'Earthwork Survey', ar: 'مسح أعمال الحفر والردم' },
   'topo.scope.13.d': { en: 'Calculate cut-and-fill quantities', ar: 'حساب كميات الحفر والردم' },
-  'topo.scope.14.a': { en: 'As-Built Survey', ar: 'مسح الأعمال المنفذة (As-Built)' },
+  'topo.scope.14.a': { en: 'As-Built Survey', ar: 'مسح الأعمال المنفذة (As‑Built)' },
   'topo.scope.14.d': { en: 'Record actual constructed positions and elevations', ar: 'تسجيل المواقع والمناسيب الفعلية لما تم إنشاؤه' },
   'topo.scope.15.a': { en: 'Stockpile Survey', ar: 'مسح أكوام المواد' },
   'topo.scope.15.d': { en: 'Calculate stockpile volumes', ar: 'حساب أحجام أكوام المواد' },
