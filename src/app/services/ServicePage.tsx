@@ -10,6 +10,20 @@ import { detailHref } from '@/content/card-links';
 import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
 import { creditFor } from '@/content/photo-credits';
 
+// AR: isolate Latin runs (e.g. "Parallel Seismic", "GPR", "Vp/Vs") in <bdi dir="ltr"> so they keep
+// their order, and keep a bracketed Latin term "(...)" on one line so the brackets never split or
+// flip at a wrap. Runs end on a letter/digit, so sentence punctuation stays outside the isolate.
+const LATIN = '[A-Za-z](?:[A-Za-z0-9 /.\\-]*[A-Za-z0-9])?';
+const TOKEN = new RegExp(`(\\(${LATIN}\\)|${LATIN})`, 'g');
+function isolateLatin(text: string, on: boolean) {
+  if (!on) return text;
+  return text.split(TOKEN).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part.startsWith('(')) return <span key={i} className="whitespace-nowrap">(<bdi dir="ltr">{part.slice(1, -1)}</bdi>)</span>;
+    return <bdi key={i} dir="ltr">{part}</bdi>;
+  });
+}
+
 interface ServicePageProps {
   title: string;
   titleAr?: string;
@@ -22,9 +36,11 @@ interface ServicePageProps {
   secondaryImages?: string[];
   children?: React.ReactNode;
   heroCredit?: string;
+  /** i18n key prefixes (addl.<service>.<n>) for the "Additional methods" block; text-only, no detail pages. */
+  additionalMethods?: string[];
 }
 
-export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children, heroCredit }: ServicePageProps) {
+export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children, heroCredit, additionalMethods }: ServicePageProps) {
   const { t, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const serviceSlug = (usePathname() || '').split('/').filter(Boolean)[1] || '';
@@ -154,6 +170,22 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
               );
             })}
           </div>}
+
+          {additionalMethods && additionalMethods.length > 0 && (
+            <div className="mt-20" data-additional-methods>
+              <h2 className="text-2xl md:text-3xl font-black" style={{ fontFamily: lang === 'ar' ? "'Noto Sans Arabic', sans-serif" : "'Space Grotesk', sans-serif" }}>
+                {t('addl.heading')}
+              </h2>
+              <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {additionalMethods.map((k) => (
+                  <article key={k} className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 hover:border-atlas-500/20 transition-colors">
+                    <h3 className="text-lg font-bold text-atlas-400" style={{ fontFamily: lang === 'ar' ? "'Noto Sans Arabic', sans-serif" : "'Space Grotesk', sans-serif" }}>{isolateLatin(t(`${k}.name`), lang === 'ar')}</h3>
+                    <p className="mt-2 text-sm text-gray-400 leading-relaxed">{isolateLatin(t(`${k}.desc`), lang === 'ar')}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
 
           {children}
         </div>
