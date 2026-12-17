@@ -206,7 +206,7 @@ const translations: Record<string, Record<Lang, string>> = {
   'cert.iso.title': { en: 'ISO 9001:2015', ar: 'ISO 9001:2015' },
   'cert.iso.desc': { en: 'Quality Management System certified', ar: 'نظام إدارة الجودة معتمد' },
   'cert.cr.title': { en: 'Saudi CR', ar: 'السجل التجاري السعودي' },
-  'cert.cr.desc': { en: 'Commercial Registration: 7032404258', ar: 'السجل التجاري: 7032404258' },
+  'cert.cr.desc': { en: 'Commercial Registration: 7055633494', ar: 'السجل التجاري: 7055633494' },
 
   // Contact
   'contact.tag': { en: 'Get in Touch', ar: 'تواصل معنا' },
