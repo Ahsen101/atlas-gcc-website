@@ -11,6 +11,7 @@ export default function EnvironmentalPage() {
       titleAr="الاستشارات البيئية"
       subtitle="Environmental consultancy providing comprehensive assessment and remediation services"
       subtitleAr="استشارات بيئية تقدم خدمات شاملة للتقييم والمعالجة"
+      additionalMethods={["addl.environmental.1", "addl.environmental.2"]}
       heroImage="/images/service-marine-mapping.jpeg"
       secondaryImages={["/images/service-geological-map.jpeg"]}
       description={[
