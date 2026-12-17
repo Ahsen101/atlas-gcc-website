@@ -11,7 +11,6 @@ export default function GeologicalMappingPage() {
       titleAr="خدمات الخرائط الجيولوجية"
       subtitle="Expert geological surveys for roads, dams, airports, and mineral exploration projects"
       subtitleAr="مسوحات جيولوجية متخصصة للطرق والسدود والمطارات ومشاريع استكشاف المعادن"
-      additionalMethods={["addl.geological-mapping.1", "addl.geological-mapping.2"]}
       heroImage="/images/details/geological-mapping/geomorphological-surveys.jpg"
       secondaryImages={["/images/details/geological-mapping/dam-site-geology.jpg"]}
       description={[
