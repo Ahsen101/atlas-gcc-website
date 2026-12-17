@@ -11,8 +11,8 @@ export default function EnvironmentalPage() {
       titleAr="الاستشارات البيئية"
       subtitle="Environmental consultancy providing comprehensive assessment and remediation services"
       subtitleAr="استشارات بيئية تقدم خدمات شاملة للتقييم والمعالجة"
-      heroImage="/images/service-marine-mapping.jpeg"
-      secondaryImages={["/images/service-geological-map.jpeg"]}
+      heroImage="/images/details/environmental/environmental-baseline-studies-ebs.jpg"
+      secondaryImages={["/images/details/environmental/environmental-site-assessment-esa.jpg"]}
       description={[
         "We provide a full spectrum of environmental services including impact assessments, baseline studies, risk assessments, emergency response planning, site assessments, auditing and permitting — ensuring regulatory compliance and environmental stewardship.",
         "Our remediation expertise covers groundwater characterization, contaminant assessment, underground and above-ground storage tank investigation, and comprehensive remedial design and feasibility studies.",

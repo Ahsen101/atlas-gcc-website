@@ -11,7 +11,7 @@ export default function NeomBaySecurityPage() {
       titleAr="المشروع الوطني المتكامل لأمن وحماية مطار خليج نيوم"
       subtitle="Advanced geotechnical investigation supporting security infrastructure at NEOM Bay Airport"
       subtitleAr="تحقيق جيوتقني متقدم لدعم البنية التحتية الأمنية في مطار خليج نيوم"
-      heroImage="/images/project-2.jpeg"
+      heroImage="/images/contour-panel.svg"
       status="Approved"
       statusAr="معتمد"
       client="NEOM Company"

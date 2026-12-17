@@ -198,3 +198,8 @@ html[data-theme='light'] .border-white\/20,
 html[data-theme='light'] .hover\:border-white\/30:hover { border-color: rgb(7 40 73 / 0.28); }
 html[data-theme='light'] .focus-visible\:ring-offset-atlas-950:focus-visible { --tw-ring-offset-color: #f4f7fb; }
 html[data-theme='light'] .focus-visible\:ring-atlas-400:focus-visible { --tw-ring-color: #0159a0; }
+
+/* Topographic Survey page: coordinate-system warning note in light theme */
+html[data-theme='light'] .text-amber-200 { color: #7c4a03; }
+html[data-theme='light'] .bg-amber-500\/10 { background-color: #fff7e6; }
+html[data-theme='light'] .border-amber-500\/30 { border-color: rgb(180 110 10 / 0.35); }

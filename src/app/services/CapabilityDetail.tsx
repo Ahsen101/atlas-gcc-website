@@ -7,6 +7,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import type { DetailCard } from '@/content/types';
 import type { ServiceMeta } from '@/content/services';
+import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
 
 interface Props {
   service: ServiceMeta;
@@ -217,6 +218,7 @@ export default function CapabilityDetail({ service, card, siblings }: Props) {
               <a href="https://www.atlasges.com" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-atlas-400 transition-colors">www.atlasges.com</a>
             </div>
           </div>
+          <CompanyRegistrationFooter />
         </div>
       </footer>
     </>

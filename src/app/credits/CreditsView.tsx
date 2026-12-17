@@ -5,6 +5,7 @@ import { useLanguage } from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import type { Credits } from '@/content/attributions';
+import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
 
 interface Props { credits: Credits; titles: Record<string, { en: string; ar: string }> }
 
@@ -56,6 +57,7 @@ export default function CreditsView({ credits, titles }: Props) {
       <footer className="border-t border-white/5 py-12">
         <div className="mx-auto max-w-6xl px-6 text-center">
           <p className="text-xs text-gray-500">&copy; {new Date().getFullYear()} {t('footer.copyright')}</p>
+          <CompanyRegistrationFooter />
         </div>
       </footer>
     </>

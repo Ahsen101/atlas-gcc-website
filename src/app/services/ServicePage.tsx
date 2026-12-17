@@ -7,6 +7,8 @@ import { useLanguage } from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import { detailHref } from '@/content/card-links';
+import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
+import { creditFor } from '@/content/photo-credits';
 
 interface ServicePageProps {
   title: string;
@@ -18,9 +20,11 @@ interface ServicePageProps {
   descriptionAr?: string[];
   capabilities: { heading: string; headingAr?: string; items: string[]; itemsAr?: string[] }[];
   secondaryImages?: string[];
+  children?: React.ReactNode;
+  heroCredit?: string;
 }
 
-export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages }: ServicePageProps) {
+export default function ServicePage({ title, titleAr, subtitle, subtitleAr, heroImage, description, descriptionAr, capabilities, secondaryImages, children, heroCredit }: ServicePageProps) {
   const { t, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const serviceSlug = (usePathname() || '').split('/').filter(Boolean)[1] || '';
@@ -77,6 +81,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
             {displayTitle}
           </h1>
           <p className="mt-3 text-lg text-gray-300 max-w-2xl">{displaySubtitle}</p>
+          {(heroCredit || creditFor(heroImage)) && <p className="mt-4 text-[10px] text-gray-400" dir="ltr">{heroCredit || creditFor(heroImage)}</p>}
         </div>
       </section>
 
@@ -95,6 +100,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
                 {secondaryImages.map((img, i) => (
                   <div key={i} className="rounded-2xl overflow-hidden border border-white/5">
                     <img src={img} alt={`${displayTitle} work`} className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                    {creditFor(img) && <p className="px-3 py-1.5 text-[10px] text-gray-500" dir="ltr">{creditFor(img)}</p>}
                   </div>
                 ))}
               </div>
@@ -102,7 +108,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
           </div>
 
           {/* Capabilities */}
-          <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.length > 0 && <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {capabilities.map((cap, ci) => {
               const heading = lang === 'ar' && cap.headingAr ? cap.headingAr : cap.heading;
               const href = detailHref(serviceSlug, cap.heading);
@@ -147,7 +153,9 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
                 </a>
               );
             })}
-          </div>
+          </div>}
+
+          {children}
         </div>
       </section>
 
@@ -178,6 +186,7 @@ export default function ServicePage({ title, titleAr, subtitle, subtitleAr, hero
               <a href="https://www.atlasges.com" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-atlas-400 transition-colors">www.atlasges.com</a>
             </div>
           </div>
+          <CompanyRegistrationFooter />
         </div>
       </footer>
     </>

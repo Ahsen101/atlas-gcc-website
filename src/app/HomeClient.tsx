@@ -5,6 +5,9 @@ import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
+import { CompanyRegistrationFooter, CompanyRegistrationCard } from '@/components/CompanyRegistration';
+import { TOPO_SCOPE_STORAGE_KEY } from '@/lib/topo-scope';
+import { creditFor } from '@/content/photo-credits';
 
 // ============================================================
 // Scroll-reveal hook
@@ -164,9 +167,41 @@ function ServiceCard({ image, titleKey, itemKeys, delay, slug }: { image: string
         <img src={image} alt={t(titleKey)} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-atlas-950 via-atlas-950/40 to-transparent" />
         <h3 className="absolute bottom-4 left-6 right-6 text-xl font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t(titleKey)}</h3>
+        {creditFor(image) && <span className="absolute top-2 left-3 right-3 text-[9px] leading-tight text-white/80 drop-shadow" dir="ltr">{creditFor(image)}</span>}
       </div>
       <div className="p-6">
         <ul className="space-y-2">
+          {itemKeys.map((key) => (
+            <li key={key} className="flex items-start gap-2 text-sm text-gray-400">
+              <svg className="h-4 w-4 mt-0.5 shrink-0 text-atlas-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+              {t(key)}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-atlas-400 group-hover:gap-2 transition-all">
+          {t('services.learnMore')}
+          <svg className="h-4 w-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+// Wide card (full row) for the Topographic Survey service, so the 7th card does not sit alone in a 3-column grid.
+function WideServiceCard({ image, credit, titleKey, itemKeys, slug }: { image: string; credit?: string; titleKey: string; itemKeys: string[]; slug: string }) {
+  const { t } = useLanguage();
+  return (
+    <a href={`/services/${slug}/`} data-service-card={slug} className="reveal group relative md:col-span-2 lg:col-span-3 grid md:grid-cols-5 rounded-2xl border border-white/5 bg-white/[0.02] overflow-hidden hover:bg-white/[0.05] hover:border-atlas-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-atlas-500/5 cursor-pointer">
+      <div className="relative h-48 md:h-full md:min-h-[14rem] md:col-span-2 overflow-hidden">
+        <img src={image} alt={t(titleKey)} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        <div className="absolute inset-0 bg-gradient-to-t from-atlas-950 via-atlas-950/40 to-transparent" />
+        <h3 className="absolute bottom-4 left-6 right-6 text-xl font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t(titleKey)}</h3>
+        {credit && <span className="absolute top-2 left-3 right-3 text-[9px] leading-tight text-white/80 drop-shadow" dir="ltr">{credit}</span>}
+      </div>
+      <div className="p-6 md:col-span-3 flex flex-col justify-center">
+        <ul className="grid gap-2 sm:grid-cols-2">
           {itemKeys.map((key) => (
             <li key={key} className="flex items-start gap-2 text-sm text-gray-400">
               <svg className="h-4 w-4 mt-0.5 shrink-0 text-atlas-500" fill="currentColor" viewBox="0 0 20 20">
@@ -227,6 +262,19 @@ function ContactForm() {
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<FormStatus>('idle');
+
+  // Prefill from the Topographic Survey "Which scope do you need" picker (sessionStorage, read once).
+  useEffect(() => {
+    try {
+      const scope = sessionStorage.getItem(TOPO_SCOPE_STORAGE_KEY);
+      if (scope) {
+        sessionStorage.removeItem(TOPO_SCOPE_STORAGE_KEY);
+        setMessage((m) => (m ? m : `${scope}\n\n`));
+      }
+    } catch {
+      /* storage blocked */
+    }
+  }, []);
 
   const inputClass = 'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-atlas-500 focus:outline-none focus:ring-1 focus:ring-atlas-500 transition-colors';
 
@@ -437,10 +485,12 @@ export default function Home() {
                 </div>
                 <div className="space-y-3 pt-6">
                   <div className="rounded-2xl overflow-hidden border border-white/5">
-                    <img src="/images/about-surveyor.jpeg" alt="Atlas surveyor at work" className="w-full h-32 object-cover hover:scale-105 transition-transform duration-700" />
+                    <img src="/images/details/geological-mapping/core-logging-classification.jpg" alt="Core logging in the field" className="w-full h-32 object-cover hover:scale-105 transition-transform duration-700" />
+                    <p className="px-3 py-1 text-[9px] leading-tight text-gray-500" dir="ltr">{creditFor('/images/details/geological-mapping/core-logging-classification.jpg')}</p>
                   </div>
                   <div className="rounded-2xl overflow-hidden border border-white/5">
-                    <img src="/images/service-geological-map.jpeg" alt="Geological mapping" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                    <img src="/images/details/geological-mapping/dam-site-geology.jpg" alt="Geologists inspecting a rock outcrop" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                    <p className="px-3 py-1 text-[9px] leading-tight text-gray-500" dir="ltr">{creditFor('/images/details/geological-mapping/dam-site-geology.jpg')}</p>
                   </div>
                 </div>
               </div>
@@ -485,21 +535,21 @@ export default function Home() {
             <ServiceCard
               delay={200}
               slug="surveys"
-              image="/images/service-bathymetric.jpeg"
+              image="/images/details/surveys/single-beam-echo-sounding.jpg"
               titleKey="service.surveys"
               itemKeys={['service.srv.1', 'service.srv.2', 'service.srv.3', 'service.srv.4', 'service.srv.5', 'service.srv.6']}
             />
             <ServiceCard
               delay={300}
               slug="environmental"
-              image="/images/service-marine-mapping.jpeg"
+              image="/images/details/environmental/environmental-baseline-studies-ebs.jpg"
               titleKey="service.environmental"
               itemKeys={['service.env.1', 'service.env.2', 'service.env.3', 'service.env.4', 'service.env.5', 'service.env.6']}
             />
             <ServiceCard
               delay={400}
               slug="geological-mapping"
-              image="/images/service-geological-terrain.jpeg"
+              image="/images/details/geological-mapping/geomorphological-surveys.jpg"
               titleKey="service.geologicalMapping"
               itemKeys={['service.gmap.1', 'service.gmap.2', 'service.gmap.3', 'service.gmap.4', 'service.gmap.5', 'service.gmap.6']}
             />
@@ -509,6 +559,13 @@ export default function Home() {
               image="/images/about-cpt-rig.jpeg"
               titleKey="service.healthSafety"
               itemKeys={['service.hs.1', 'service.hs.2', 'service.hs.3', 'service.hs.4', 'service.hs.5', 'service.hs.6']}
+            />
+            <WideServiceCard
+              slug="topographic-survey"
+              image="/images/details/surveys/aerial-topographic-surveys.jpg"
+              credit={creditFor('/images/details/surveys/aerial-topographic-surveys.jpg')}
+              titleKey="service.topo"
+              itemKeys={['service.topo.1', 'service.topo.2', 'service.topo.3', 'service.topo.4', 'service.topo.5', 'service.topo.6']}
             />
           </div>
         </div>
@@ -529,10 +586,10 @@ export default function Home() {
 
           <div className="mt-16 grid gap-4 md:grid-cols-2">
             {[
-              { nameKey: 'project.acis-dammam', image: '/images/project-1.jpeg', slug: 'acis-dammam' },
-              { nameKey: 'project.neom-bay-security', image: '/images/project-2.jpeg', slug: 'neom-bay-security' },
+              { nameKey: 'project.acis-dammam', slug: 'acis-dammam' },
+              { nameKey: 'project.neom-bay-security', slug: 'neom-bay-security' },
               { nameKey: 'project.acis-riyadh', image: '/images/project-3.jpeg', slug: 'acis-riyadh' },
-              { nameKey: 'project.new-airport-al-jouf', image: '/images/project-4.jpeg', slug: 'new-airport-al-jouf' },
+              { nameKey: 'project.new-airport-al-jouf', slug: 'new-airport-al-jouf' },
               { nameKey: 'project.naqel-facility-dammam', slug: 'naqel-facility-dammam' },
               { nameKey: 'project.neom-bay-geotechnical', slug: 'neom-bay-geotechnical' },
             ].map((p, i) => (
@@ -690,6 +747,9 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+                <div className="mt-8">
+                  <CompanyRegistrationCard />
+                </div>
               </div>
 
               {/* Contact form */}
@@ -718,6 +778,7 @@ export default function Home() {
               www.atlasges.com
             </a>
           </div>
+          <CompanyRegistrationFooter />
         </div>
       </footer>
     </>

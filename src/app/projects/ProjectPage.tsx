@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n';
 import ThemeToggle from '@/components/ThemeToggle';
+import { CompanyRegistrationFooter } from '@/components/CompanyRegistration';
 
 interface ProjectPageProps {
   title: string;
@@ -177,6 +178,7 @@ export default function ProjectPage({ title, titleAr, subtitle, subtitleAr, hero
             <p className="text-xs text-gray-500">&copy; {new Date().getFullYear()} {t('footer.copyright')}</p>
             <a href="https://www.atlasges.com" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-atlas-400 transition-colors">www.atlasges.com</a>
           </div>
+          <CompanyRegistrationFooter />
         </div>
       </footer>
     </>

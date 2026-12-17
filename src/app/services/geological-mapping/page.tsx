@@ -11,8 +11,8 @@ export default function GeologicalMappingPage() {
       titleAr="خدمات الخرائط الجيولوجية"
       subtitle="Expert geological surveys for roads, dams, airports, and mineral exploration projects"
       subtitleAr="مسوحات جيولوجية متخصصة للطرق والسدود والمطارات ومشاريع استكشاف المعادن"
-      heroImage="/images/service-geological-terrain.jpeg"
-      secondaryImages={["/images/service-geological-map.jpeg"]}
+      heroImage="/images/details/geological-mapping/geomorphological-surveys.jpg"
+      secondaryImages={["/images/details/geological-mapping/dam-site-geology.jpg"]}
       description={[
         "ATLAS extends geological survey services to both private and government sectors for a wide range of project types. Our geologists perform detailed geological surveys and prepare proper geological maps for projects such as roads, dams, airports, construction material quarries, and mineral quarries.",
         "Our work includes sampling, preparation, and testing of samples. Our geologists are equipped with proper geophysical instruments such as resistivity meters and seismographs to ensure comprehensive geological assessment.",
