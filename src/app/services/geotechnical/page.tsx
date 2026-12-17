@@ -11,6 +11,7 @@ export default function GeotechnicalPage() {
       titleAr="الخدمات الجيوتقنية"
       subtitle="Comprehensive subsurface investigation and foundation engineering across Saudi Arabia"
       subtitleAr="تحقيقات شاملة لما تحت السطح وهندسة الأساسات في المملكة العربية السعودية"
+      additionalMethods={["addl.geotechnical.1"]}
       heroImage="/images/service-geotechnical.jpeg"
       secondaryImages={["/images/about-cpt-rig.jpeg", "/images/about-excavator.jpeg"]}
       description={[
